@@ -17,7 +17,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
-    const instance = new Lenis({ lerp: 0.1, wheelMultiplier: 1, autoRaf: false });
+    const instance = new Lenis({ lerp: 0.1, wheelMultiplier: 1, autoRaf: false, anchors: { duration: 1.4 } });
     const tick = (time: number) => instance.raf(time * 1000);
 
     instance.on("scroll", ScrollTrigger.update);

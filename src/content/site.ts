@@ -233,9 +233,25 @@ export const site = {
     ] satisfies ProcessStep[],
   },
 
+  // Where every "book" button ends up. Point this at the client's booking system.
+  booking: { label: "Book online", href: "https://booking.example.com" },
+
+  cta: {
+    label: "Book a visit",
+    // {mark} is replaced by the clinic symbol, so it can stand in for a letter
+    heading: "Ready when y{mark}u are",
+    body: "Most new patients are seen within the week. Booking takes about two minutes.",
+    steps: [
+      { title: "Book online", text: "Pick a time and tell us what's going on." },
+      { title: "We confirm", text: "You get an SMS with the details and what to bring." },
+      { title: "See your doctor", text: "Arrive ten minutes early. We take it from there." },
+    ],
+    media: { type: "scene", hue: 176 } as Media,
+  },
+
+  timezone: "Europe/Lisbon",
+
   contact: {
-    heading: "Ready when you are",
-    body: "Most new patients are seen within the week.",
     phone: "+351 210 000 000",
     email: "hello@vidakai.clinic",
     address: "Rua do Exemplo 12, 1200-000 Lisbon",

@@ -25,7 +25,7 @@ npm run build && npm start
 
 | What | Where |
 | --- | --- |
-| All copy, hours, contact, process steps, media slots | `src/content/site.ts` |
+| All copy, hours, contact, booking link, time zone, media slots | `src/content/site.ts` |
 | Colours, easing, durations | `:root` in `src/app/globals.css` |
 | Fonts | `src/app/layout.tsx` |
 | The hero symbol (dithered and refracted) | `drawMark()` in `src/components/hero/mark.ts` |
@@ -115,6 +115,21 @@ Practical patient questions in frosted-glass cards over soft colour.
 - The section also outputs FAQPage structured data, so search engines can show the answers directly.
 - Questions live in `site.faq`.
 
+### Closing CTA
+`src/components/cta/`
+
+A full-bleed booking scene at the end of the page.
+- **On arrival:** the rounded panel opens out to the full screen.
+- **While scrolling:** the background drifts slower than the page.
+- **On leaving:** the bottom edge curves away as the footer arrives.
+- **Headline:** the clinic symbol stands in for a letter. Write `{mark}` in `site.cta.heading`, e.g. `"Ready when y{mark}u are"`. Screen readers hear the plain word.
+- **Content:** three next steps, a "Book online" button that leans toward the cursor, and a call link.
+
+Every booking button points at `site.booking.href`, so set it to the client's booking system.
+
+### Footer
+Address, hours, contact, menu, and the clinic's live local time (`site.timezone`).
+
 ## Motion values
 
 Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these so everything moves the same way.
@@ -138,4 +153,4 @@ Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these s
 
 ## Next sections to build
 
-Cost estimator, full closing CTA, page transitions.
+Cost estimator and page transitions (once the template has more than one page).

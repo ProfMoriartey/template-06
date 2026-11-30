@@ -6,7 +6,8 @@ import { Services } from "@/components/services/Services";
 import { Process } from "@/components/process/Process";
 import { Testimonials } from "@/components/testimonials/Testimonials";
 import { Faq } from "@/components/faq/Faq";
-import { Contact } from "@/components/site/Contact";
+import { ClosingCta } from "@/components/cta/ClosingCta";
+import { Footer } from "@/components/site/Footer";
 
 export default function Home() {
   return (
@@ -20,8 +21,9 @@ export default function Home() {
         <Process />
         <Testimonials />
         <Faq />
+        <ClosingCta />
       </main>
-      <Contact />
+      <Footer />
     </>
   );
 }
