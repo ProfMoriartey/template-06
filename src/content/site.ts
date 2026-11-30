@@ -120,6 +120,33 @@ export const site = {
     ] satisfies Service[],
   },
 
+  // Price guide. Every amount is a [low, high] range in the clinic's currency.
+  estimator: {
+    label: "Cost estimate",
+    heading: "What will my visit cost?",
+    intro: "A guide before you book. We confirm the exact price when you book, so there are no surprises at the desk.",
+    currency: "EUR",
+    locale: "en-IE",
+    visits: [
+      { key: "gp", name: "GP appointment", price: [60, 60] },
+      { key: "specialist", name: "Specialist consultation", price: [90, 130] },
+      { key: "physio", name: "Physiotherapy session", price: [45, 55] },
+      { key: "womens", name: "Women's health visit", price: [80, 95] },
+    ],
+    maxVisits: 10,
+    extras: [
+      { key: "blood", name: "Blood panel", price: [35, 60] },
+      { key: "ecg", name: "ECG", price: [40, 40] },
+      { key: "xray", name: "X-ray", price: [55, 75] },
+      { key: "ultrasound", name: "Ultrasound", price: [70, 95] },
+    ],
+    insurance: {
+      share: 0.2,
+      note: "Most insured patients pay around a 20% share. Your exact share depends on your plan.",
+    },
+    footnote: "Prices are a guide for 2026 and may change.",
+  },
+
   // Demo quotes. Replace with real, permissioned patient reviews per client.
   testimonials: {
     label: "Patients say",

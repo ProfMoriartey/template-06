@@ -76,6 +76,17 @@ Four proof numbers whose digits roll like an odometer when the section arrives.
 
 Departments, their lists and their media live in `site.services` in `src/content/site.ts`.
 
+### Cost estimator
+`src/components/estimator/`
+
+A price guide before booking:
+- **Choices:** visit type, number of visits (slider), optional tests, and self-pay or insured.
+- **Result:** an itemised estimate slip with a total that counts to each new value. When insured, it shows roughly what the patient pays.
+- **Book this visit:** goes to `site.booking.href` with the choice attached (`?service=physio&tests=xray,blood`), so a booking system can prefill it.
+- **Controls:** all are native form controls, so they work with the keyboard and screen readers.
+
+Prices, currency and the insurance share live in `site.estimator`. Every price is a `[low, high]` range; use the same number twice for a fixed price. Remove `<Estimator />` from `page.tsx` for clinics that don't publish prices.
+
 ### Process
 `src/components/process/`
 
@@ -153,4 +164,4 @@ Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these s
 
 ## Next sections to build
 
-Cost estimator and page transitions (once the template has more than one page).
+Page transitions (once the template has more than one page).
