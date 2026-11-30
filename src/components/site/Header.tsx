@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { ScrollTrigger } from "@/lib/gsap";
 import { LogoMark } from "./LogoMark";
+import { MobileMenu } from "./MobileMenu";
 import styles from "./Header.module.css";
 
 /**
@@ -14,7 +15,18 @@ import styles from "./Header.module.css";
  */
 export function Header() {
   const ref = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+
+  // the full nav shows from this width up, so the menu has nothing to do there
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = () => { if (mq.matches) setMenuOpen(false); };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -58,7 +70,8 @@ export function Header() {
   }, [pathname]);
 
   return (
-    <header ref={ref} className={styles.header} data-site-header="">
+    <>
+    <header ref={ref} className={styles.header} data-site-header="" data-menu={menuOpen || undefined}>
       <a className={styles.brand} href="/#top" data-transition-label={site.name}>
         <LogoMark className={styles.mark} />
         <span className={styles.brandText}>
@@ -80,6 +93,19 @@ export function Header() {
       <a className={styles.cta} href={site.primaryCta.href}>
         {site.primaryCta.label}
       </a>
+      <button
+        ref={menuButton}
+        type="button"
+        className={styles.menuButton}
+        aria-expanded={menuOpen}
+        aria-controls="mobile-menu"
+        onClick={() => setMenuOpen((o) => !o)}
+      >
+        <span className="type-mono">{menuOpen ? "Close" : "Menu"}</span>
+        <span className={styles.burger} aria-hidden="true"><span /><span /></span>
+      </button>
     </header>
+    <MobileMenu open={menuOpen} onClose={closeMenu} button={menuButton} />
+    </>
   );
 }

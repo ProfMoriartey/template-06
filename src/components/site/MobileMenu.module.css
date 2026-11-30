@@ -1,0 +1,115 @@
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 45; /* under the header (50) so its button can close the menu */
+  display: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: radial-gradient(120% 80% at 100% 0%, var(--paper), var(--ice) 60%);
+  color: var(--ink);
+}
+.panel[data-open] { display: block; }
+
+.inner {
+  display: grid;
+  gap: 40px;
+  min-height: 100%;
+  align-content: space-between;
+  padding: calc(var(--header-h) + 28px) var(--gutter) max(28px, env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- main links ---------- */
+
+.main {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mask {
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.big {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(40px, 11vw, 72px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--accent);
+  transition: color 0.3s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.big:active { transform: translateX(6px); color: var(--accent-deep); }
+.n {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  transform: translateY(-1.4em);
+}
+
+/* ---------- lower block ---------- */
+
+.lower {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.label {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+}
+
+.depts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.contact { display: grid; gap: 4px; align-content: start; }
+.contact .label { margin-bottom: 8px; }
+.phone {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.hours {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.clock {
+  margin-top: 10px;
+  color: var(--accent-deep);
+}
+
+.book {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 380px) {
+  .lower { grid-template-columns: 1fr; }
+}

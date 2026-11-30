@@ -150,6 +150,19 @@ Every booking button points at `site.booking.href`, so set it to the client's bo
 ### Footer
 Address, hours, contact, menu, and the clinic's live local time (`site.timezone`).
 
+### Mobile menu
+`src/components/site/MobileMenu.tsx`
+
+On screens under 768px, the header shows a Menu button.
+- **Opening:** the full-screen panel ripples open from the button.
+- **Contents:** the main links rise in large type, followed by the departments, contact details, hours, local time and a booking button.
+- **Behaviour:**
+  - Escape closes it, and the Tab key stays inside it while open.
+  - The page behind can't scroll.
+  - Closing returns focus to the button.
+  - It closes itself if the window widens.
+- **Links:** they go through the page transitions like any other link.
+
 ### Page transitions
 `src/components/transition/PageTransitions.tsx`
 
@@ -198,4 +211,4 @@ Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these s
 
 ## Next sections to build
 
-Lightbox for the hero video card, menu for small screens.
+Lightbox for the hero video card.
