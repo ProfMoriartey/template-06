@@ -96,6 +96,16 @@ Scroll lengths, in screen heights, are in `timing` at the top of `Process.tsx`:
 | each step | 1.1 |
 | tail | 0.25 |
 
+### Testimonials
+`src/components/testimonials/`
+
+A looping quote carousel:
+- **Look:** the centre card is sharp; neighbours shrink, blur and fade. A large soft version of the symbol turns slowly behind it as you scroll.
+- **Controls:** previous/next buttons, arrow keys, drag or swipe (a quick flick moves one card), or click a side card.
+- **Screen readers:** only the centre card is exposed, and the counter is announced.
+
+Quotes live in `site.testimonials`. The demo quotes are placeholders, so use real, permissioned reviews for each client.
+
 ## Motion values
 
 Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these so everything moves the same way.
@@ -119,4 +129,4 @@ Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these s
 
 ## Next sections to build
 
-Cost estimator, testimonials, FAQ, full closing CTA, page transitions.
+Cost estimator, FAQ, full closing CTA, page transitions.

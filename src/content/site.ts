@@ -120,6 +120,45 @@ export const site = {
     ] satisfies Service[],
   },
 
+  // Demo quotes. Replace with real, permissioned patient reviews per client.
+  testimonials: {
+    label: "Patients say",
+    heading: "In their words",
+    source: "Google reviews",
+    items: [
+      {
+        quote: "My GP actually remembered what we talked about last year. I didn't have to start from scratch, and I left with a plan I understood.",
+        name: "Marta S.",
+        detail: "General practice",
+        rating: 5,
+      },
+      {
+        quote: "Blood test in the morning, results in the app that evening with a note explaining them. No chasing anyone for once.",
+        name: "João P.",
+        detail: "Diagnostics",
+        rating: 5,
+      },
+      {
+        quote: "They saw my son the same day he hurt his wrist. The physio plan was simple enough that he actually did the exercises.",
+        name: "Ana R.",
+        detail: "Physiotherapy",
+        rating: 5,
+      },
+      {
+        quote: "I was nervous about my first prenatal appointment. Nobody rushed me, and I saw the same midwife every time after.",
+        name: "Inês C.",
+        detail: "Women's health",
+        rating: 5,
+      },
+      {
+        quote: "Referral to the cardiologist was down the corridor, not a three-month wait. Both doctors were on the same page.",
+        name: "Rui M.",
+        detail: "Specialist clinics",
+        rating: 4,
+      },
+    ],
+  },
+
   process: {
     title: "Your visit",
     steps: [
