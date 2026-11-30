@@ -61,6 +61,17 @@ export const site = {
     },
   },
 
+  stats: {
+    label: "In numbers",
+    footnote: "Figures for 2025.",
+    items: [
+      { value: "14,000+", caption: "patients cared for last year" },
+      { value: "9 in 10", caption: "new patients seen within the week" },
+      { value: "32", caption: "specialists under one roof" },
+      { value: "4.9", caption: "average rating from 2,300 Google reviews" },
+    ],
+  },
+
   services: {
     label: "Services",
     statement: "Everything your family needs, under one roof and one shared record.",

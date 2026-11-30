@@ -1,0 +1,104 @@
+.stats {
+  padding: clamp(80px, 12vh, 140px) var(--gutter) 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(28px, 5vh, 48px);
+  color: var(--accent-deep);
+}
+.head h2,
+.head p {
+  margin: 0;
+  font-weight: 400;
+}
+.head p { color: var(--ink-soft); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin: 0;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse; /* value reads first visually, caption follows */
+  justify-content: flex-end;
+  gap: 14px;
+  padding-top: 20px;
+}
+
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--line);
+  transform-origin: 0 50%;
+}
+.rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.value {
+  margin: 0;
+  font-size: clamp(44px, 5.6vw, 92px);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.caption {
+  max-width: 22ch;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* ---------- odometer ---------- */
+
+.odometer { display: inline-block; }
+.chars {
+  display: inline-flex;
+  align-items: flex-start;
+  font-variant-numeric: tabular-nums;
+}
+.digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  /* soften digits as they spin past the window edges */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+.reel {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+.reel span {
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+.static { line-height: 1; }
+.space { width: 0.22em; }
+
+@media (max-width: 899px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+}
+@media (max-width: 380px) {
+  .grid { grid-template-columns: 1fr; }
+}

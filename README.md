@@ -56,6 +56,13 @@ A ring of dots fills with a 000–100 counter, then opens like a ripple into the
 - **Media card:** leans toward the cursor on desktop and drifts with scroll on touch.
 - **Wordmark:** letters rise in after the preloader.
 
+### Stats
+`src/components/stats/`
+
+Four proof numbers whose digits roll like an odometer when the section arrives.
+- Values are plain strings in `site.stats` (`"14,000+"`, `"9 in 10"`, `"4.9"`). Only the digits roll; commas, words and symbols stay still.
+- The HTML already shows the final values, so search engines, no-JS visitors and reduced-motion users never see zeros.
+
 ### Services
 `src/components/services/`
 
@@ -112,4 +119,4 @@ Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these s
 
 ## Next sections to build
 
-Stats odometers, cost estimator, testimonials, FAQ, full closing CTA, page transitions.
+Cost estimator, testimonials, FAQ, full closing CTA, page transitions.

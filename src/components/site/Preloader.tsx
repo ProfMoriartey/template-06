@@ -69,6 +69,9 @@ export function Preloader() {
   if (gone) return null;
 
   return (
+    <>
+    {/* without JavaScript nothing would ever remove the overlay */}
+    <noscript><style>{`.${styles.preloader}{display:none!important}`}</style></noscript>
     <div ref={root} className={styles.preloader} aria-hidden="true">
       <svg className={styles.ring} viewBox="-60 -60 120 120">
         {Array.from({ length: DOTS }, (_, i) => {
@@ -81,5 +84,6 @@ export function Preloader() {
         <span data-count>000</span>
       </p>
     </div>
+    </>
   );
 }
