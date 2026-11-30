@@ -1,7 +1,7 @@
 # Template 06 · Clinic
 
-A motion-led one-page template for clinics, hospitals and service businesses.
-Demo content is a fictional clinic, **Kaivo Clinic**.
+A VidaKai Studio template: a motion-led one-page site for clinics, hospitals and service businesses.
+The demo content is a fictional practice, **VidaKai Clinic**.
 
 ## Stack
 
@@ -56,6 +56,19 @@ A ring of dots fills with a 000–100 counter, then opens like a ripple into the
 - **Media card:** leans toward the cursor on desktop and drifts with scroll on touch.
 - **Wordmark:** letters rise in after the preloader.
 
+### Services
+`src/components/services/`
+
+**Desktop with a mouse:**
+- Hovering a department makes it bold, dims the others, and slides in a pill with its services scrolling inside.
+- A preview panel glides to sit level with the hovered row and cross-fades through a blur.
+
+**Every device:**
+- Each row is a button that opens an accordion: summary, full list and a booking link.
+- On phones the opened row also shows its image inline.
+
+Departments, their lists and their media live in `site.services` in `src/content/site.ts`.
+
 ### Process
 `src/components/process/`
 
@@ -99,4 +112,4 @@ Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these s
 
 ## Next sections to build
 
-Services rows with hover previews, stats odometers, cost estimator, testimonials, FAQ, full closing CTA, page transitions.
+Stats odometers, cost estimator, testimonials, FAQ, full closing CTA, page transitions.

@@ -17,9 +17,18 @@ export type ProcessStep = {
   media: Media;
 };
 
+export type Service = {
+  key: string;
+  name: string;
+  summary: string;
+  items: string[];
+  cta: { label: string; href: string };
+  media: Media;
+};
+
 export const site = {
-  name: "Kaivo Clinic",
-  shortName: "Kaivo",
+  name: "VidaKai Clinic",
+  shortName: "VidaKai",
   tagline: "Family medicine, specialists and diagnostics",
   city: "Lisbon",
   coordinates: "38°43′N — 9°08′W",
@@ -50,6 +59,54 @@ export const site = {
       label: "Inside the clinic",
       media: { type: "scene", hue: 172 } as Media,
     },
+  },
+
+  services: {
+    label: "Services",
+    statement: "Everything your family needs, under one roof and one shared record.",
+    note: "Most departments take same-week bookings.",
+    list: [
+      {
+        key: "gp",
+        name: "General practice",
+        summary: "Everyday care for every age, from yearly check-ups to long-term conditions. One doctor who knows your history.",
+        items: ["Annual check-ups", "Chronic care", "Vaccinations", "Child health", "Travel medicine"],
+        cta: { label: "Book a GP visit", href: "#contact" },
+        media: { type: "scene", hue: 172 },
+      },
+      {
+        key: "specialists",
+        name: "Specialist clinics",
+        summary: "Consultants in-house, so a referral is a corridor away. Your GP and specialist share one plan.",
+        items: ["Cardiology", "Dermatology", "Endocrinology", "ENT", "Gastroenterology"],
+        cta: { label: "See specialists", href: "#contact" },
+        media: { type: "scene", hue: 196 },
+      },
+      {
+        key: "diagnostics",
+        name: "Diagnostics and imaging",
+        summary: "Tests on site, usually the same day. Results arrive in your patient app with a note from your doctor.",
+        items: ["Blood tests", "Ultrasound", "X-ray", "ECG", "Results in 48 hours"],
+        cta: { label: "Book a test", href: "#contact" },
+        media: { type: "scene", hue: 212 },
+      },
+      {
+        key: "womens",
+        name: "Women's health",
+        summary: "Care through every stage of life, with time to talk things through and a team you see again.",
+        items: ["Prenatal care", "Gynaecology", "Menopause clinic", "Breast screening", "Contraception"],
+        cta: { label: "Book an appointment", href: "#contact" },
+        media: { type: "scene", hue: 184 },
+      },
+      {
+        key: "physio",
+        name: "Physiotherapy and rehab",
+        summary: "Hands-on treatment and a plan you can follow at home, whether you're recovering from surgery or a long run.",
+        items: ["Sports injuries", "Post-surgery rehab", "Back and neck pain", "Home exercise plans"],
+        cta: { label: "Book a session", href: "#contact" },
+        media: { type: "scene", hue: 158 },
+      },
+    ] satisfies Service[],
   },
 
   process: {
@@ -94,7 +151,7 @@ export const site = {
     heading: "Ready when you are",
     body: "Most new patients are seen within the week.",
     phone: "+351 210 000 000",
-    email: "hello@kaivo.clinic",
+    email: "hello@vidakai.clinic",
     address: "Rua do Exemplo 12, 1200-000 Lisbon",
   },
 } as const;

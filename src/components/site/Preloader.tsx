@@ -8,7 +8,7 @@ import styles from "./Preloader.module.css";
 
 const timing = { min: 0.9, max: 1.6 }; // seconds on screen
 const DOTS = 48;
-const SEEN_KEY = "kaivo:intro-seen";
+const SEEN_KEY = "vidakai:intro-seen";
 
 /**
  * Ring of dots that fills with a 000–100 counter, then opens like a ripple.
