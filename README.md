@@ -106,6 +106,15 @@ A looping quote carousel:
 
 Quotes live in `site.testimonials`. The demo quotes are placeholders, so use real, permissioned reviews for each client.
 
+### FAQ
+`src/components/faq/`
+
+Practical patient questions in frosted-glass cards over soft colour.
+- One answer opens at a time.
+- On desktop the heading, help line and phone number stay in view while the list scrolls.
+- The section also outputs FAQPage structured data, so search engines can show the answers directly.
+- Questions live in `site.faq`.
+
 ## Motion values
 
 Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these so everything moves the same way.
@@ -129,4 +138,4 @@ Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these s
 
 ## Next sections to build
 
-Cost estimator, FAQ, full closing CTA, page transitions.
+Cost estimator, full closing CTA, page transitions.

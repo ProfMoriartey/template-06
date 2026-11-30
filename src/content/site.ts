@@ -159,6 +159,42 @@ export const site = {
     ],
   },
 
+  faq: {
+    label: "Questions",
+    heading: "Before your first visit",
+    help: "Can't find what you need? Our reception team can help.",
+    items: [
+      {
+        q: "Do you accept my insurance?",
+        a: "We bill most major insurers directly. Bring your insurance card and ID, and we'll confirm your cover when you book so there are no surprises at the desk.",
+      },
+      {
+        q: "How quickly can I be seen?",
+        a: "Most new patients are seen within the week. We keep same-day slots each morning for urgent problems, and walk-ins are welcome until 18:00 on weekdays.",
+      },
+      {
+        q: "What should I bring to my first appointment?",
+        a: "Your ID, insurance card, a list of any medicines you take, and recent test results or letters from other doctors. Arrive ten minutes early to register.",
+      },
+      {
+        q: "Can I book for my children or family?",
+        a: "Yes. You can manage appointments for the whole family from one account. Children under 16 should come with a parent or guardian.",
+      },
+      {
+        q: "How do I get my test results?",
+        a: "Results appear in the patient app, usually within 48 hours, with a short note from your doctor. If you don't use the app, we'll call you instead.",
+      },
+      {
+        q: "What if I need to cancel or move an appointment?",
+        a: "Change it in the app or call us up to 24 hours before. There's no charge, and it frees the slot for someone else.",
+      },
+      {
+        q: "Is the clinic accessible, and is there parking?",
+        a: "The entrance is step-free and there's a lift to every floor. We have 12 parking spaces behind the building, and the metro stop is a two-minute walk.",
+      },
+    ],
+  },
+
   process: {
     title: "Your visit",
     steps: [
