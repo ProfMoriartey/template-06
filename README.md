@@ -1,0 +1,102 @@
+# Template 06 · Clinic
+
+A motion-led one-page template for clinics, hospitals and service businesses.
+Demo content is a fictional clinic, **Kaivo Clinic**.
+
+## Stack
+
+- **Next.js 16** (App Router, TypeScript), statically prerendered
+- **Tailwind CSS 4** for utilities, CSS Modules for components
+- **GSAP + ScrollTrigger** for animation, **Lenis** for smooth scroll
+- **WebGL2** (no 3D library) for the hero water field
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+```bash
+npm run build && npm start
+```
+
+## Make it a client's site
+
+| What | Where |
+| --- | --- |
+| All copy, hours, contact, process steps, media slots | `src/content/site.ts` |
+| Colours, easing, durations | `:root` in `src/app/globals.css` |
+| Fonts | `src/app/layout.tsx` |
+| The hero symbol (dithered and refracted) | `drawMark()` in `src/components/hero/mark.ts` |
+| The small header and footer symbol | `src/components/site/LogoMark.tsx` |
+
+Media slots take one of three shapes:
+
+```ts
+{ type: "scene", hue: 178 }                                  // built-in animated gradient
+{ type: "image", src: "/img/consult.jpg", alt: "…" }
+{ type: "video", src: "/video/consult.mp4", poster: "…", label: "…" }
+```
+
+Videos play muted, loop, and only while on screen. For the process slides, use short (6–12s) clips at 1920 wide, under 4 MB each.
+
+## Sections
+
+### Preloader
+A ring of dots fills with a 000–100 counter, then opens like a ripple into the hero.
+- Shown once per browser session and capped at 1.6s.
+- Skipped for reduced motion.
+
+### Hero
+`src/components/hero/`
+- **Water surface (`RippleField`):** a wave simulation on the GPU. Pointer movement leaves ripples, clicks splash, and the symbol sends a slow pulse on its own.
+- **Symbol:** drawn as an ordered pixel dither, refracted through the water.
+- **Text:** stays plain HTML, so it remains crisp and accessible.
+- **Media card:** leans toward the cursor on desktop and drifts with scroll on touch.
+- **Wordmark:** letters rise in after the preloader.
+
+### Process
+`src/components/process/`
+
+**Desktop (≥ 900px wide):**
+- The section pins and the title shrinks into the corner.
+- Each step's media slides in sideways while its copy rolls in letter by letter.
+- When scrolling stops between steps, the page settles on the nearest one.
+
+**Phones and reduced motion:** sticky full-screen slides. Each one shrinks and blurs as the next covers it.
+
+Scroll lengths, in screen heights, are in `timing` at the top of `Process.tsx`:
+
+| Phase | Length |
+| --- | --- |
+| lead | 0.3 |
+| morph | 0.8 |
+| hold | 0.45 |
+| each step | 1.1 |
+| tail | 0.25 |
+
+## Motion values
+
+Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these so everything moves the same way.
+
+| Effect | Value |
+| --- | --- |
+| Letter roll in | yPercent 135 → 0, 0.8s, stagger 0.008, power3.out |
+| Letter roll out | 0.38s, stagger 0.004, power2.in |
+| Copy in | blur 12px → 0, rise 24px, 0.9s, tags stagger 0.05 |
+| Step snap | 0.45–1.1s, cubic ease-out |
+
+## Accessibility and performance
+
+- `prefers-reduced-motion`:
+  - turns off smooth scroll, the preloader and the ripple simulation
+  - draws the symbol as one still frame
+  - stacks the process slides
+- Animated text keeps a screen-reader copy, and inactive process steps are hidden from assistive tech.
+- The WebGL loop pauses when the hero is off screen or the tab is hidden. Device pixel ratio is capped at 1.5 on desktop.
+- Without WebGL2 float targets, the symbol falls back to a Canvas2D dither.
+
+## Next sections to build
+
+Services rows with hover previews, stats odometers, cost estimator, testimonials, FAQ, full closing CTA, page transitions.

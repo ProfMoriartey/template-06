@@ -1,0 +1,224 @@
+/* ---------- pinned (desktop) ---------- */
+
+.process {
+  position: relative;
+  background: var(--night);
+  color: #fff;
+}
+
+.pin {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  will-change: transform;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.mediaWrap {
+  position: absolute;
+  inset: 0 -20%;
+  will-change: transform;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.35) 0%, transparent 30%),
+    linear-gradient(0deg, rgb(0 0 0 / 0.65) 0%, rgb(0 0 0 / 0.15) 45%, transparent 70%);
+  pointer-events: none;
+}
+
+.title {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--header-h) + 8px);
+  margin: 0;
+  font-size: clamp(20px, 1.7vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  transform-origin: 0 0;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.chrome {
+  position: absolute;
+  right: var(--gutter);
+  top: calc(var(--header-h) + 8px);
+  z-index: 2;
+}
+
+.counter {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  font-size: clamp(18px, 1.5vw, 24px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.odo {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+.odoReel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.8s var(--ease-out);
+}
+.odoReel span { height: 1em; line-height: 1; }
+
+.overlay {
+  position: absolute;
+  inset: auto var(--gutter) clamp(28px, 6svh, 64px);
+  z-index: 2;
+}
+
+.ruleTrack {
+  position: relative;
+  height: 1px;
+  background: var(--line-light);
+  margin-bottom: 22px;
+}
+.rule {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.stack {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stackItem {
+  grid-area: 1 / 1;
+}
+.stackItem[aria-hidden="true"] { pointer-events: none; }
+
+.copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.label {
+  margin: 0;
+  font-size: 13px;
+  color: #fff;
+}
+
+.text {
+  display: grid;
+  gap: 12px;
+  max-width: 46ch;
+}
+.stepTitle {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(20px, 1.7vw, 26px);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.stepBody {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.82);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.62);
+}
+
+/* ---------- stacked (phones, reduced motion) ---------- */
+
+.stacked {
+  position: relative;
+  background: var(--night);
+  color: #fff;
+}
+
+.sHead {
+  margin: 0;
+  padding: calc(var(--header-h) + 24px) var(--gutter) 28px;
+  font-size: clamp(48px, 14vw, 120px);
+  font-weight: 600;
+}
+
+.sList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sSlide {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 520px;
+}
+
+.sInner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 50% 0;
+  background: var(--night);
+}
+.sInner .mediaWrap { inset: 0; }
+
+.sTop {
+  position: absolute;
+  inset: calc(var(--header-h) + 4px) var(--gutter) auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sBottom {
+  position: absolute;
+  inset: auto var(--gutter) 28px;
+  display: grid;
+  gap: 18px;
+}
+.sRule {
+  display: block;
+  height: 1px;
+  background: #fff;
+  transform-origin: 0 50%;
+  box-shadow: 0 0 0 0.5px var(--line-light);
+}
+.sBottom .copy { grid-template-columns: 1fr; gap: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sSlide { position: relative; }
+}

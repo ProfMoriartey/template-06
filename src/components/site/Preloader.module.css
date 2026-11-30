@@ -1,0 +1,37 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: var(--ice);
+  clip-path: circle(150% at 50% 42%);
+}
+
+.ring {
+  width: min(44vw, 280px);
+  height: auto;
+  overflow: visible;
+}
+.ring circle {
+  fill: var(--accent-light);
+  opacity: 0.35;
+  transition: opacity 0.3s var(--ease-out), fill 0.3s var(--ease-out);
+}
+.ring circle[data-on] {
+  fill: var(--accent);
+  opacity: 1;
+}
+
+.count {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + min(22vw, 140px) + 28px);
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0;
+  color: var(--accent-deep);
+  font-variant-numeric: tabular-nums;
+}

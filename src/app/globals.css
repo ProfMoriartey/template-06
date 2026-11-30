@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens. Re-theme the template by changing this block only.
+ * Colours are also read by the WebGL hero (see RippleField), so keep them as hex.
+ */
+:root {
+  --ink: #0f2a2a;          /* body text, buttons */
+  --ink-soft: #4a6363;
+  --accent: #1f9d8f;       /* brand colour, big type */
+  --accent-deep: #0f5c57;
+  --accent-light: #8fd9cf;
+  --ice: #eef7f5;          /* pale tint, preloader, hero ground */
+  --paper: #ffffff;
+  --night: #071413;        /* dark sections */
+  --line: rgb(15 42 42 / 0.12);
+  --line-light: rgb(255 255 255 / 0.22);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.25s;
+  --dur-base: 0.6s;
+  --dur-slow: 1.2s;
+
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --header-h: 72px;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-ice: var(--ice);
+  --color-paper: var(--paper);
+  --color-night: var(--night);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Shared type helpers */
+.type-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+.type-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Masked characters used by letter-roll animations */
+.char-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.char { display: inline-block; will-change: transform; }
+
+.skip-link {
+  position: fixed; left: 12px; top: -60px; z-index: 100;
+  background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 6px;
+}
+.skip-link:focus { top: 12px; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
