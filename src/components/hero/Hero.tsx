@@ -94,7 +94,7 @@ export function Hero() {
             onPointerLeave={() => hover(false)}
           >
             <div className={styles.cardInner}>
-              <Media media={site.hero.card.media} priority />
+              <Media media={site.hero.card.media} priority drift />
               <figcaption className={`${styles.cardBar} type-mono`}>
                 <span>{site.hero.card.label}</span>
                 <span aria-hidden="true">●</span>

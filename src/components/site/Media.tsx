@@ -8,7 +8,8 @@ import styles from "./Media.module.css";
  * Renders a content media slot. "scene" is a built-in animated gradient so the
  * template looks finished before a client supplies photos or footage.
  */
-export function Media({ media, className, priority }: { media: MediaT; className?: string; priority?: boolean }) {
+/** drift: slowly move a gradient scene. Use on small media only; large slides already move. */
+export function Media({ media, className, priority, drift }: { media: MediaT; className?: string; priority?: boolean; drift?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -43,10 +44,8 @@ export function Media({ media, className, priority }: { media: MediaT; className
     );
   }
   return (
-    <div className={`${styles.fill} ${styles.scene} ${className ?? ""}`} style={{ "--h": media.hue } as React.CSSProperties} aria-hidden="true">
-      <span className={styles.blobA} />
-      <span className={styles.blobB} />
-      <span className={styles.blobC} />
+    <div className={`${styles.fill} ${styles.scene} ${className ?? ""}`} style={{ "--h": media.hue } as React.CSSProperties} data-drift={drift || undefined} aria-hidden="true">
+      <span className={styles.glow} />
       <span className={styles.grain} />
     </div>
   );

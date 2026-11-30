@@ -39,11 +39,22 @@ export function Services() {
   useEffect(() => {
     const ul = rows.current;
     if (!ul) return;
-    // rows change height as accordions open; follow them and let pinned sections below re-measure
-    const ro = new ResizeObserver(() => { sync(true); ScrollTrigger.refresh(); });
+    // keep the panel level while rows grow. Cheap: one transform, at most once a frame.
+    let raf = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => sync(true));
+    });
     ro.observe(ul);
-    return () => ro.disconnect();
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); };
   }, [sync]);
+
+  // Pinned sections further down need to re-measure when the page gets taller, but only
+  // once the row has finished opening. Refreshing on every frame of the transition
+  // re-measured the whole page 40+ times per click and made opening rows stutter.
+  const onDetailSettled = (e: React.TransitionEvent) => {
+    if (e.target === e.currentTarget && e.propertyName === "grid-template-rows") ScrollTrigger.refresh();
+  };
 
   // entrance: names rise out of their masks, rules draw across
   useIsoLayoutEffect(() => {
@@ -133,6 +144,7 @@ export function Services() {
                   aria-labelledby={`svc-${s.key}-btn`}
                   className={styles.detail}
                   inert={!isOpen}
+                  onTransitionEnd={onDetailSettled}
                 >
                   <div className={styles.detailInner}>
                     <div className={styles.detailMedia}><Media media={s.media} /></div>
