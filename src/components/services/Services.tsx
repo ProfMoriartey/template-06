@@ -152,10 +152,15 @@ export function Services() {
                     <ul className={styles.items}>
                       {s.items.map((t) => <li key={t}>{t}</li>)}
                     </ul>
-                    <a className={styles.cta} href={s.cta.href}>
-                      <span>{s.cta.label}</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
+                    <div className={styles.links}>
+                      <a className={styles.cta} href={s.cta.href}>
+                        <span>{s.cta.label}</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                      <a className={styles.more} href={`/services/${s.key}`} data-transition-label={s.name}>
+                        About {s.name.toLowerCase()} <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
                 <span className={styles.rule} aria-hidden="true" />

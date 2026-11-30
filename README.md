@@ -21,6 +21,15 @@ npm run dev
 npm run build && npm start
 ```
 
+## Pages
+
+| Route | What it is |
+| --- | --- |
+| `/` | The one-page overview: hero, stats, services, costs, your visit, reviews, FAQ, booking |
+| `/services/<key>` | One page per department, built from `site.services` (keys are the URL slugs) |
+
+The header, footer and preloader live in `src/app/layout.tsx`, so every page shares them.
+
 ## Make it a client's site
 
 | What | Where |
@@ -141,6 +150,31 @@ Every booking button points at `site.booking.href`, so set it to the client's bo
 ### Footer
 Address, hours, contact, menu, and the clinic's live local time (`site.timezone`).
 
+### Page transitions
+`src/components/transition/PageTransitions.tsx`
+
+Every ordinary `<a>` in the app gets a water-ripple transition. There is no special link component.
+1. The screen floods from the click point, with rings and the clinic symbol over the destination's name.
+2. The route changes underneath.
+3. A hole opens from the centre to reveal the new page, and its entrance plays as it uncovers.
+
+Rules:
+- **Same-page links** (`#contact`, `/#services` while on home) glide to the visible target instead.
+- **Left to the browser:** new tabs, downloads, other sites and modified clicks.
+- **Destination label:** comes from `data-transition-label` if set, otherwise the link text.
+- **Prefetching:** pages are fetched when a link is hovered.
+- **Pages that animate in** should start with `pageEnter()` from `src/lib/transition.ts`.
+- **Hidden pages:** Next keeps recently visited pages mounted but hidden, so look up in-page targets with `findVisible()`, not `document.querySelector()`.
+- **Why no `next/link`:** internal links are plain `<a>` on purpose, because `next/link` would take the click before the transition can. The ESLint rule that asks for it is turned off, with a note.
+
+## Performance notes
+
+Measured while building. Keep these when adding sections:
+- **Blur and blend on big, moving things:** avoid `filter: blur()` and `mix-blend-mode` on large or moving elements. The original gradient scenes used both and tripled frame times in the process section.
+- **Oversized animated layers:** don't give large slides their own oversized, animated layer. Paint gradients into the element instead.
+- **`ScrollTrigger.refresh()`:** call it once after a layout change finishes (`transitionend`), never on every frame of it.
+- **WebGL hero:** it pauses when off screen or when the tab is hidden.
+
 ## Motion values
 
 Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these so everything moves the same way.
@@ -164,4 +198,4 @@ Shared values live in `src/lib/gsap.ts` (`motion`). Keep new sections on these s
 
 ## Next sections to build
 
-Page transitions (once the template has more than one page).
+Lightbox for the hero video card, menu for small screens.

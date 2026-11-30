@@ -256,8 +256,21 @@
   background: var(--accent-light);
   vertical-align: 1px;
 }
-.cta {
+.links {
   grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.more {
+  font-size: 15px;
+  color: var(--accent-deep);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease-out);
+}
+.more:hover { background-size: 100% 1px; }
+.cta {
   justify-self: start;
   display: inline-flex;
   gap: 10px;

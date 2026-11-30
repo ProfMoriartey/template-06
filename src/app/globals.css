@@ -84,6 +84,7 @@ html.lenis body { height: auto; }
 .skip-link:focus { top: 12px; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+main:focus { outline: none; } /* focused after page changes and skip links, not a control */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

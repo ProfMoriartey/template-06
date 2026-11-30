@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { gsap, motion, prefersReducedMotion } from "@/lib/gsap";
-import { introDone } from "@/lib/intro";
+import { pageEnter } from "@/lib/transition";
 import { SplitChars } from "@/components/motion/SplitChars";
 import { Media } from "@/components/site/Media";
 import { RippleField } from "./RippleField";
@@ -28,7 +28,7 @@ export function Hero() {
       if (prefersReducedMotion()) return;
       gsap.set(chars, { yPercent: motion.letter.travel });
       gsap.set(pieces, { opacity: 0, y: 24, filter: "blur(10px)" });
-      introDone().then(() => {
+      pageEnter().then(() => {
         gsap.timeline()
           .to(chars, { yPercent: 0, duration: 1.1, stagger: 0.035, ease: "expo.out" }, 0)
           .to(pieces, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, stagger: 0.08, ease: "power3.out", clearProps: "filter" }, 0.25);

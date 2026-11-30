@@ -1,0 +1,56 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 60% at 50% 50%, var(--paper), var(--ice));
+  clip-path: circle(0 at 50% 50%);
+  visibility: hidden;
+  pointer-events: none;
+}
+.overlay[data-active] {
+  visibility: visible;
+  pointer-events: auto; /* swallow clicks while a transition runs */
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100px;
+  height: 100px;
+  margin: -50px 0 0 -50px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-light);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.ring:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+
+.center {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  opacity: 0;
+}
+.mark {
+  width: clamp(72px, 9vw, 120px);
+  height: auto;
+  color: var(--accent);
+  animation: spin 14s linear infinite;
+}
+.label {
+  margin: 0;
+  color: var(--accent-deep);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay { clip-path: none; opacity: 0; }
+  .mark { animation: none; }
+  .center { opacity: 1; }
+}

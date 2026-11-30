@@ -18,6 +18,7 @@ export type ProcessStep = {
 };
 
 export type Service = {
+  /** Also the page URL: /services/<key> */
   key: string;
   name: string;
   summary: string;
@@ -35,9 +36,9 @@ export const site = {
   established: "Est. 2011",
 
   nav: [
-    { label: "About", href: "#about" },
-    { label: "Services", href: "#services" },
-    { label: "Your visit", href: "#process" },
+    { label: "Services", href: "/#services" },
+    { label: "Costs", href: "/#costs" },
+    { label: "Your visit", href: "/#process" },
     { label: "Contact", href: "#contact" },
   ],
   primaryCta: { label: "Book a visit", href: "#contact" },
@@ -78,7 +79,7 @@ export const site = {
     note: "Most departments take same-week bookings.",
     list: [
       {
-        key: "gp",
+        key: "general-practice",
         name: "General practice",
         summary: "Everyday care for every age, from yearly check-ups to long-term conditions. One doctor who knows your history.",
         items: ["Annual check-ups", "Chronic care", "Vaccinations", "Child health", "Travel medicine"],
@@ -86,7 +87,7 @@ export const site = {
         media: { type: "scene", hue: 172 },
       },
       {
-        key: "specialists",
+        key: "specialist-clinics",
         name: "Specialist clinics",
         summary: "Consultants in-house, so a referral is a corridor away. Your GP and specialist share one plan.",
         items: ["Cardiology", "Dermatology", "Endocrinology", "ENT", "Gastroenterology"],
@@ -102,7 +103,7 @@ export const site = {
         media: { type: "scene", hue: 212 },
       },
       {
-        key: "womens",
+        key: "womens-health",
         name: "Women's health",
         summary: "Care through every stage of life, with time to talk things through and a team you see again.",
         items: ["Prenatal care", "Gynaecology", "Menopause clinic", "Breast screening", "Contraception"],
@@ -110,7 +111,7 @@ export const site = {
         media: { type: "scene", hue: 184 },
       },
       {
-        key: "physio",
+        key: "physiotherapy",
         name: "Physiotherapy and rehab",
         summary: "Hands-on treatment and a plan you can follow at home, whether you're recovering from surgery or a long run.",
         items: ["Sports injuries", "Post-surgery rehab", "Back and neck pain", "Home exercise plans"],

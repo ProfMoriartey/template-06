@@ -1,27 +1,33 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { ScrollTrigger } from "@/lib/gsap";
-import { getLenis } from "@/components/motion/SmoothScroll";
 import { LogoMark } from "./LogoMark";
 import styles from "./Header.module.css";
 
 /**
  * Fixed header. Hides while scrolling down, returns on scroll up,
  * and switches to light text over any section marked data-header="dark".
+ * Links are plain anchors; PageTransitions handles in-page scrolling and page changes.
  */
 export function Header() {
   const ref = useRef<HTMLElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const triggers: ScrollTrigger[] = [];
+    const visible = (n: Element) => n.getClientRects().length > 0;
 
     const watchDark = () => {
       triggers.splice(0).forEach((t) => t.kill());
+      el.removeAttribute("data-dark");
+      // only sections on the page in view; earlier pages stay mounted but hidden
       document.querySelectorAll<HTMLElement>('[data-header="dark"]').forEach((section) => {
+        if (!visible(section)) return;
         triggers.push(ScrollTrigger.create({
           trigger: section,
           start: () => `top ${el.offsetHeight / 2}`,
@@ -30,16 +36,16 @@ export function Header() {
         }));
       });
     };
-    // sections may swap layout after mount (the process section does), so re-scan on refresh
+    // sections can swap layout after mount (the process section does), so re-scan when they do
     watchDark();
+    const main = Array.from(document.querySelectorAll("main")).find(visible);
     const mo = new MutationObserver(() => { watchDark(); ScrollTrigger.refresh(); });
-    mo.observe(document.querySelector("main") ?? document.body, { childList: true, subtree: false });
+    if (main) mo.observe(main, { childList: true });
 
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      const down = y > lastY && y > 120;
-      el.toggleAttribute("data-hidden", down);
+      el.toggleAttribute("data-hidden", y > lastY && y > 120);
       el.toggleAttribute("data-scrolled", y > 20);
       lastY = y;
     };
@@ -49,20 +55,11 @@ export function Header() {
       triggers.forEach((t) => t.kill());
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
-
-  const jump = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    const lenis = getLenis();
-    if (!href.startsWith("#") || !lenis) return;
-    const target = document.querySelector(href);
-    if (!target) return;
-    e.preventDefault();
-    lenis.scrollTo(target as HTMLElement, { duration: 1.4 });
-  };
+  }, [pathname]);
 
   return (
-    <header ref={ref} className={styles.header}>
-      <a className={styles.brand} href="#top" onClick={(e) => jump(e, "#top")}>
+    <header ref={ref} className={styles.header} data-site-header="">
+      <a className={styles.brand} href="/#top" data-transition-label={site.name}>
         <LogoMark className={styles.mark} />
         <span className={styles.brandText}>
           <span>{site.name}</span>
@@ -73,14 +70,14 @@ export function Header() {
         <ul>
           {site.nav.map((n) => (
             <li key={n.href}>
-              <a href={n.href} onClick={(e) => jump(e, n.href)}>
+              <a href={n.href}>
                 <span data-text={n.label}>{n.label}</span>
               </a>
             </li>
           ))}
         </ul>
       </nav>
-      <a className={styles.cta} href={site.primaryCta.href} onClick={(e) => jump(e, site.primaryCta.href)}>
+      <a className={styles.cta} href={site.primaryCta.href}>
         {site.primaryCta.label}
       </a>
     </header>
